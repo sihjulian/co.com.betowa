@@ -9,4 +9,4 @@ Característica: Acceso al portal principal Betowa
   Escenario: Visualizar oferta educativa en el home tras cerrar avisos
     Dado que el usuario accede al portal oficial Betowa
     Y cierra los modales o avisos iniciales si están visibles
-    Entonces debe visualizar la sección de oferta educativa con modalidades Virtual y Presencial
+    Entonces debe visualizar la sección de oferta educativa con modalidades "Virtual" y "Presencial"

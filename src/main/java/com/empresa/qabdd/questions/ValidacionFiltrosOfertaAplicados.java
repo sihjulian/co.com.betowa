@@ -1,7 +1,7 @@
 package com.empresa.qabdd.questions;
 
 import com.empresa.qabdd.models.CriteriosValidacionOferta;
-import com.empresa.qabdd.models.SesionVariable;
+import com.empresa.qabdd.models.DatosFiltroOferta;
 import com.empresa.qabdd.userinterfaces.BetowaOfertaUI;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Question;
@@ -14,18 +14,19 @@ public class ValidacionFiltrosOfertaAplicados implements Question<Boolean> {
     private static final Logger LOGGER =
             LoggerFactory.getLogger(ValidacionFiltrosOfertaAplicados.class);
 
-    public static ValidacionFiltrosOfertaAplicados enSidebar() {
-        return new ValidacionFiltrosOfertaAplicados();
+    private final CriteriosValidacionOferta criterios;
+
+    public ValidacionFiltrosOfertaAplicados(CriteriosValidacionOferta criterios) {
+        this.criterios = criterios;
+    }
+
+    public static ValidacionFiltrosOfertaAplicados reflejan(String modalidad, String nivel, String duracion) {
+        return new ValidacionFiltrosOfertaAplicados(
+                DatosFiltroOferta.criteriosDesde(modalidad, nivel, duracion));
     }
 
     @Override
     public Boolean answeredBy(Actor actor) {
-        CriteriosValidacionOferta criterios = actor.recall(SesionVariable.CRITERIOS_VALIDACION.toString());
-        if (criterios == null) {
-            LOGGER.error("No hay criterios de validación en la sesión del actor");
-            return false;
-        }
-
         try {
             String textoFiltros = Text.of(BetowaOfertaUI.REGION_FILTROS_APLICADOS)
                     .answeredBy(actor)

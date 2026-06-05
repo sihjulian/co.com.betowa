@@ -6,14 +6,12 @@ import io.cucumber.java.es.Entonces;
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 
-/**
- * Step definitions específicos para la característica: Acceso al portal principal Betowa.
- */
 public class AccesoPortalBetowaStepDefinitions {
 
-    @Entonces("debe visualizar la sección de oferta educativa con modalidades Virtual y Presencial")
-    public void debeVisualizarLaSeccionDeOfertaEducativaConModalidadesVirtualYPresencial() {
+    @Entonces("debe visualizar la sección de oferta educativa con modalidades {string} y {string}")
+    public void debeVisualizarLaSeccionDeOfertaEducativaConModalidades(
+            String primeraModalidad, String segundaModalidad) {
         theActorInTheSpotlight().should(
-                seeThat(ValidacionPortalBetowa.muestraOfertaEducativa()));
+                seeThat(ValidacionPortalBetowa.muestraModalidades(primeraModalidad, segundaModalidad)));
     }
 }

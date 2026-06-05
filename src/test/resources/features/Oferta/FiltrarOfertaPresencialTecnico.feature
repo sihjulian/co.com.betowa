@@ -12,6 +12,6 @@ Característica: Filtrado de oferta presencial técnica en Betowa
   @filtros-tecnico-48h
   Escenario: Filtrar programas presenciales técnico con duración de 48 horas
     Cuando navega a la oferta presencial y a distancia
-    Y aplica los filtros de modalidad presencial, nivel técnico y duración 48 horas
-    Entonces el listado debe mostrar solo programas que cumplen los filtros seleccionados
-    Y el resumen de resultados debe reflejar los filtros aplicados
+    Y aplica los filtros de modalidad "presencial", nivel "técnico" y duración "48 horas"
+    Entonces el listado debe mostrar programas con modalidad "presencial", nivel "técnico" y duración "48 horas"
+    Y el resumen de resultados debe reflejar modalidad "presencial", nivel "técnico" y duración "48 horas"

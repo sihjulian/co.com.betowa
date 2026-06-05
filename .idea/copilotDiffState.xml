@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/.gitignore">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/.gitignore" />
+              <option name="originalContent" value=".gradle&#10;build/&#10;.0000000target/&#10;!gradle/wrapper/gradle-wrapper.jar&#10;!**/src/main/**/build/&#10;!**/src/test/**/build/&#10;.kotlin&#10;&#10;### IntelliJ IDEA ###&#10;.idea/modules.xml&#10;.idea/jarRepositories.xml&#10;.idea/compiler.xml&#10;.idea/libraries/&#10;*.iws&#10;*.iml&#10;*.ipr&#10;out/&#10;!**/src/main/**/out/&#10;!**/src/test/**/out/&#10;&#10;### Eclipse ###&#10;.apt_generated&#10;.classpath&#10;.factorypath&#10;.project&#10;.settings&#10;.springBeans&#10;.sts4-cache&#10;bin/&#10;!**/src/main/**/bin/&#10;!**/src/test/**/bin/&#10;&#10;### NetBeans ###&#10;/nbproject/private/&#10;/nbbuild/&#10;/dist/&#10;/nbdist/&#10;/.nb-gradle/&#10;&#10;### VS Code ###&#10;.vscode/&#10;&#10;### Mac OS ###&#10;.DS_Store" />
+              <option name="updatedContent" value=".gradle&#10;build/&#10;target/&#10;!gradle/wrapper/gradle-wrapper.jar&#10;!**/src/main/**/build/&#10;!**/src/test/**/build/&#10;.kotlin&#10;&#10;### IntelliJ IDEA ###&#10;.idea/modules.xml&#10;.idea/jarRepositories.xml&#10;.idea/compiler.xml&#10;.idea/libraries/&#10;*.iws&#10;*.iml&#10;*.ipr&#10;out/&#10;!**/src/main/**/out/&#10;!**/src/test/**/out/&#10;&#10;### Eclipse ###&#10;.apt_generated&#10;.classpath&#10;.factorypath&#10;.project&#10;.settings&#10;.springBeans&#10;.sts4-cache&#10;bin/&#10;!**/src/main/**/bin/&#10;!**/src/test/**/bin/&#10;&#10;### NetBeans ###&#10;/nbproject/private/&#10;/nbbuild/&#10;/dist/&#10;/nbdist/&#10;/.nb-gradle/&#10;&#10;### VS Code ###&#10;.vscode/&#10;&#10;### Mac OS ###&#10;.DS_Store" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/PASOS_SUBIR_A_GITHUB.md">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/PASOS_SUBIR_A_GITHUB.md" />
+              <option name="updatedContent" value="# Pasos para subir el proyecto a GitHub&#10;&#10;## Prerequisitos&#10;- Tener una cuenta en GitHub: https://github.com&#10;- Tener Git instalado en tu máquina&#10;&#10;## Opción 1: Usando GitHub CLI (Recomendado)&#10;&#10;Si tienes `gh` instalado:&#10;&#10;```bash&#10;# Instalar GitHub CLI (si no lo tienes)&#10;# En Debian/Ubuntu:&#10;sudo apt-get install gh&#10;&#10;# Autenticarte&#10;gh auth login&#10;&#10;# Seleccionar:&#10;# - GitHub.com&#10;# - HTTPS&#10;# - Authentication token&#10;&#10;# Navega al proyecto&#10;cd /home/julian/Desktop/taller_automatizacion/co.com.betowa&#10;&#10;# Crear y pushear el repositorio&#10;gh repo create co.com.betowa --private --source=. --remote=origin --push&#10;```&#10;&#10;## Opción 2: Método Manual (HTTPS)&#10;&#10;### Paso 1: Crear el repositorio en GitHub&#10;1. Ve a https://github.com/new&#10;2. Nombre: `co.com.betowa`&#10;3. Descripción: &quot;Proyecto de automatización QA Betowa con Serenity BDD&quot;&#10;4. Selecciona: Private (privado)&#10;5. Click en &quot;Create repository&quot;&#10;&#10;### Paso 2: Añadir el remote y pushear&#10;&#10;```bash&#10;cd /home/julian/Desktop/taller_automatizacion/co.com.betowa&#10;&#10;# Reemplaza TU_USUARIO con tu usuario de GitHub&#10;git remote add origin https://github.com/TU_USUARIO/co.com.betowa.git&#10;git branch -M main&#10;git push -u origin main&#10;```&#10;&#10;### Paso 3: Autenticación&#10;- Si te pide credenciales: &#10;  - Usuario: tu usuario de GitHub&#10;  - Contraseña: **NO uses tu contraseña**, usa un Personal Access Token (PAT)&#10;&#10;#### Cómo crear un PAT:&#10;1. GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)&#10;2. Click en &quot;Generate new token&quot;&#10;3. Dale un nombre descriptivo&#10;4. Selecciona scopes: `repo` (acceso completo a repositorios privados y públicos)&#10;5. Click en &quot;Generate token&quot;&#10;6. **Copia el token** (solo lo verás una vez)&#10;7. Úsalo como contraseña en el prompt de Git&#10;&#10;## Opción 3: Usando SSH (si ya tienes claves SSH)&#10;&#10;```bash&#10;cd /home/julian/Desktop/taller_automatizacion/co.com.betowa&#10;&#10;# Crear el repositorio en GitHub primero (como en Opción 2, Paso 1)&#10;&#10;# Luego:&#10;git remote add origin git@github.com:TU_USUARIO/co.com.betowa.git&#10;git branch -M main&#10;git push -u origin main&#10;```&#10;&#10;## Verificar que se subió correctamente&#10;&#10;```bash&#10;# Verificar el remoto&#10;git remote -v&#10;&#10;# Verificar los logs&#10;git log --oneline&#10;&#10;# Ver referencias remotas&#10;git ls-remote origin&#10;```&#10;&#10;## Comando rápido para verificar todo&#10;&#10;```bash&#10;cd /home/julian/Desktop/taller_automatizacion/co.com.betowa&#10;git status&#10;git remote -v&#10;git branch -a&#10;```&#10;&#10;---&#10;&#10;**Problema común**: Si recuerda el error &quot;fatal: remote origin already exists&quot;, ejecuta:&#10;```bash&#10;git remote remove origin&#10;```&#10;Y luego vuelve a agregar el remoto correcto.&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

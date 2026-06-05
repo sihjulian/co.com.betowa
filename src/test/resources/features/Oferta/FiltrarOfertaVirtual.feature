@@ -12,6 +12,6 @@ Característica: Filtrado de oferta educativa virtual en Betowa
   @filtros-virtual-48h
   Escenario: Filtrar programas virtuales con duración de 48 horas
     Cuando navega a la oferta virtual
-    Y aplica el filtro de duración 48 horas en la oferta virtual
-    Entonces el listado debe mostrar solo programas que cumplen los filtros seleccionados
-    Y el resumen de resultados debe reflejar los filtros aplicados
+    Y aplica los filtros de modalidad "virtual", nivel "N/A" y duración "48 horas"
+    Entonces el listado debe mostrar programas con modalidad "virtual", nivel "N/A" y duración "48 horas"
+    Y el resumen de resultados debe reflejar modalidad "virtual", nivel "N/A" y duración "48 horas"
