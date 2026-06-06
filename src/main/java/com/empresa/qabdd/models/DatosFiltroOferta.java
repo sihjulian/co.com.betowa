@@ -16,7 +16,7 @@ public class DatosFiltroOferta {
     public DatosFiltroOferta(String modalidad, String nivelFormacion, String duracion) {
         this.modalidad = validarNoVacio(modalidad, "modalidad");
         this.nivelFormacion = normalizarNivel(nivelFormacion);
-        this.duracion = validarNoVacio(duracion, "duración");
+        this.duracion = normalizarDuracion(duracion);
     }
 
     public FiltrosOferta aFiltros() {
@@ -29,12 +29,12 @@ public class DatosFiltroOferta {
         if (nivelFormacion != null) {
             etiquetasTarjeta.add(capitalizarNivel(nivelFormacion));
         }
-        etiquetasTarjeta.add(duracion);
-
-        List<String> etiquetasSidebar = new ArrayList<>(etiquetasTarjeta);
-        if ("virtual".equalsIgnoreCase(modalidad)) {
-            etiquetasSidebar = List.of(capitalizarModalidad(modalidad));
+        if (duracion != null) {
+            etiquetasTarjeta.add(duracion);
         }
+
+        // El panel "Filtros aplicados" solo expone de forma fiable la modalidad.
+        List<String> etiquetasSidebar = List.of(capitalizarModalidad(modalidad));
 
         return new CriteriosValidacionOferta(etiquetasTarjeta, etiquetasSidebar);
     }
@@ -57,14 +57,22 @@ public class DatosFiltroOferta {
     }
 
     private static String normalizarNivel(String nivel) {
-        if (nivel == null) {
+        return normalizarOpcional(nivel);
+    }
+
+    private static String normalizarDuracion(String duracion) {
+        return normalizarOpcional(duracion);
+    }
+
+    private static String normalizarOpcional(String valor) {
+        if (valor == null) {
             return null;
         }
-        String valor = nivel.trim();
-        if (valor.isEmpty() || "N/A".equalsIgnoreCase(valor) || "na".equalsIgnoreCase(valor)) {
+        String limpio = valor.trim();
+        if (limpio.isEmpty() || "N/A".equalsIgnoreCase(limpio) || "na".equalsIgnoreCase(limpio)) {
             return null;
         }
-        return valor;
+        return limpio;
     }
 
     private static String capitalizarModalidad(String modalidad) {

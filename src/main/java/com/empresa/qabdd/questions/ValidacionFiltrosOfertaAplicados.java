@@ -3,11 +3,14 @@ package com.empresa.qabdd.questions;
 import com.empresa.qabdd.models.CriteriosValidacionOferta;
 import com.empresa.qabdd.models.DatosFiltroOferta;
 import com.empresa.qabdd.userinterfaces.BetowaOfertaUI;
+import net.serenitybdd.core.pages.WebElementFacade;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Question;
-import net.serenitybdd.screenplay.questions.Text;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class ValidacionFiltrosOfertaAplicados implements Question<Boolean> {
 
@@ -28,8 +31,15 @@ public class ValidacionFiltrosOfertaAplicados implements Question<Boolean> {
     @Override
     public Boolean answeredBy(Actor actor) {
         try {
-            String textoFiltros = Text.of(BetowaOfertaUI.REGION_FILTROS_APLICADOS)
-                    .answeredBy(actor)
+            List<WebElementFacade> chips =
+                    BetowaOfertaUI.CHIPS_FILTRO_MODALIDAD.resolveAllFor(actor);
+
+            String textoFiltros = chips.stream()
+                    .map(chip -> {
+                        String etiqueta = chip.getAttribute("aria-label");
+                        return etiqueta != null ? etiqueta : chip.getText();
+                    })
+                    .collect(Collectors.joining(" "))
                     .trim();
 
             LOGGER.info("Filtros aplicados visibles: {}", textoFiltros);

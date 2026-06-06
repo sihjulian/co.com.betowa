@@ -32,7 +32,12 @@ public class BetowaOfertaUI {
 
     public static final Target REGION_FILTROS_APLICADOS =
             Target.the("Región filtros aplicados")
-                    .located(By.id("applied-filters-sidebar"));
+                    .located(By.xpath(
+                            "(//*[contains(@aria-label,'Filtros aplicados')])[1]"));
+
+    public static final Target CHIPS_FILTRO_MODALIDAD =
+            Target.the("Chips de modalidad en filtros aplicados")
+                    .located(By.xpath("//*[contains(@aria-label,'Modalidad:')]"));
 
     public static final Target BTN_MOSTRAR_MAS_DURACION =
             Target.the("Mostrar más opciones de duración")

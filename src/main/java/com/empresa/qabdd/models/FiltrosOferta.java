@@ -14,17 +14,16 @@ public class FiltrosOferta {
 
     public FiltrosOferta(String modalidad, String nivelFormacion, String duracion) {
         this.modalidad = validarNoVacio(modalidad, "modalidad");
-        String nivel = nivelFormacion == null ? null : nivelFormacion.trim();
-        this.nivelFormacion = (nivel == null || nivel.isEmpty()) ? null : nivel;
-        this.duracion = validarNoVacio(duracion, "duración");
+        this.nivelFormacion = normalizarOpcional(nivelFormacion);
+        this.duracion = normalizarOpcional(duracion);
     }
 
-    public static FiltrosOferta presencialTecnologo48Horas() {
-        return new FiltrosOferta("presencial", "tecnólogo", "48 horas");
+    public static FiltrosOferta presencialTecnologo() {
+        return new FiltrosOferta("presencial", "tecnólogo", null);
     }
 
-    public static FiltrosOferta presencialTecnico48Horas() {
-        return new FiltrosOferta("presencial", "técnico", "48 horas");
+    public static FiltrosOferta presencialTecnico() {
+        return new FiltrosOferta("presencial", "técnico", null);
     }
 
     public static FiltrosOferta virtual48Horas() {
@@ -39,12 +38,27 @@ public class FiltrosOferta {
         return Optional.ofNullable(nivelFormacion);
     }
 
-    public String getDuracion() {
-        return duracion;
+    public Optional<String> getDuracion() {
+        return Optional.ofNullable(duracion);
     }
 
     public boolean tieneNivelFormacion() {
         return nivelFormacion != null;
+    }
+
+    public boolean tieneDuracion() {
+        return duracion != null;
+    }
+
+    private static String normalizarOpcional(String valor) {
+        if (valor == null) {
+            return null;
+        }
+        String limpio = valor.trim();
+        if (limpio.isEmpty() || "N/A".equalsIgnoreCase(limpio) || "na".equalsIgnoreCase(limpio)) {
+            return null;
+        }
+        return limpio;
     }
 
     private static String validarNoVacio(String valor, String campo) {
@@ -64,17 +78,19 @@ public class FiltrosOferta {
         }
         FiltrosOferta that = (FiltrosOferta) o;
         return modalidad.equalsIgnoreCase(that.modalidad)
-                && Objects.equals(
-                        nivelFormacion == null ? null : nivelFormacion.toLowerCase(),
-                        that.nivelFormacion == null ? null : that.nivelFormacion.toLowerCase())
-                && duracion.equalsIgnoreCase(that.duracion);
+                && Objects.equals(enMinusculas(nivelFormacion), enMinusculas(that.nivelFormacion))
+                && Objects.equals(enMinusculas(duracion), enMinusculas(that.duracion));
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
                 modalidad.toLowerCase(),
-                nivelFormacion == null ? null : nivelFormacion.toLowerCase(),
-                duracion.toLowerCase());
+                enMinusculas(nivelFormacion),
+                enMinusculas(duracion));
+    }
+
+    private static String enMinusculas(String valor) {
+        return valor == null ? null : valor.toLowerCase();
     }
 }
